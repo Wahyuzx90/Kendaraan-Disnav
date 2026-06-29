@@ -1,0 +1,8 @@
+@extends('layouts.app')
+@section('title','Detail Transaksi Servis')
+@section('content')
+<div class="page-head"><div><h1 class="page-title">Detail Transaksi Servis</h1><p class="page-subtitle">{{ $serviceRecord->vehicle?->brand_type }} ({{ $serviceRecord->vehicle?->plate_number }}) {{ $serviceRecord->vehicle?->asset_code }}</p></div><a class="btn btn-light" href="{{ route('services.index') }}">Kembali</a></div>
+<section class="panel"><h2 class="panel-title">ULASAN & KETERANGAN KERUSAKAN:</h2><p>{{ $serviceRecord->complaint }}</p><p><strong>Servis di:</strong> {{ $serviceRecord->workshop }} • {{ date_id($serviceRecord->service_date) }} • <strong>Odometer:</strong> {{ number_format($serviceRecord->odometer,0,',','.') }} Km</p></section>
+<section class="panel"><h2 class="panel-title">RINCIAN SUKU CADANG ({{ $serviceRecord->parts->count() }} ITEM)</h2><table class="data-table"><tbody>@foreach($serviceRecord->parts as $part)<tr><td>{{ $part->name }} x{{ $part->quantity }}</td><td class="money">{{ rupiah($part->subtotal) }}</td></tr>@endforeach</tbody><tfoot><tr><th>Subtotal Spareparts</th><th class="money">{{ rupiah($serviceRecord->parts->sum(fn($p)=>$p->subtotal)) }}</th></tr></tfoot></table></section>
+<section class="panel"><h2 class="panel-title">RINCIAN JASA & ONGKOS KERJA ({{ $serviceRecord->labours->count() }} JASA)</h2><table class="data-table"><tbody>@foreach($serviceRecord->labours as $labour)<tr><td>{{ $labour->name }}</td><td class="money">{{ rupiah($labour->price) }}</td></tr>@endforeach</tbody><tfoot><tr><th>Total Tagihan</th><th class="money">{{ rupiah($serviceRecord->total_amount) }}</th></tr></tfoot></table></section>
+@endsection

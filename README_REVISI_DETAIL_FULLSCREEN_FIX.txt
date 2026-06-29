@@ -1,0 +1,1 @@
+Revisi detail kendaraan:\n- Saat detail kendaraan dibuka, sidebar dan topbar otomatis disembunyikan.\n- Modal detail tampil fullscreen/center agar tidak ketutupan.\n- Body dibuat tidak scroll ganda, isi detail bisa discroll di dalam modal.\n- Tabel Pembayaran Pajak tetap memisahkan Nama Pemegang, Jabatan, Unit Kerja, No. HP, dan Email.\n
